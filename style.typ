@@ -92,7 +92,9 @@
   // Web links are underlined, so the table of contents stays plain.
   show link: it => if type(it.dest) == str {
     underline(text(fill: blue, it))
-  } else { it }
+  } else {
+    it
+  }
 
   body
 }
