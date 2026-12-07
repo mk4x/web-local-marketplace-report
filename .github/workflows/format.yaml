@@ -1,0 +1,38 @@
+name: formatting
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - '**/*.typ'
+      - '.github/workflows/format.yaml'
+  pull_request:
+    branches:
+      - main
+      - master
+    paths:
+      - '**/*.typ'
+      - '.github/workflows/format.yaml'
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    name: Check formatting
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install typstyle
+        uses: taiki-e/install-action@v2
+        with:
+          tool: typstyle
+
+      - name: Check formatting
+        run: typstyle --check --wrap-text .
