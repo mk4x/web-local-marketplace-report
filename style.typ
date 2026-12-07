@@ -1,5 +1,5 @@
 // Page layout, headings and table style shared by the whole report.
-// Same look as dm571-report, but in grey, since the hand-in is greyscale.
+// Same look as imap-report. All grey, since the report has to work printed in greyscale.
 #let navy = luma(25%)
 #let blue = luma(40%)
 #let pale = luma(93%)
@@ -19,10 +19,23 @@
     .flatten(),
 )
 
+// Grey box with notes on what a section has to cover. Delete before hand-in.
+#let note(body) = block(
+  width: 100%,
+  fill: pale,
+  stroke: (left: 2pt + grey),
+  inset: 8pt,
+  radius: 2pt,
+)[
+  #set text(9.5pt)
+  *notes (delete before hand-in)* \
+  #body
+]
+
 // Use as `#show: report` at the top of main.typ.
 #let report(body) = {
   set document(
-    title: "IMap Management",
+    title: "Local Marketplace",
     author: ("Marcus Olsen", "Mark Johansen", "Mikkel Thestrup"),
   )
   set page(
@@ -31,7 +44,8 @@
     header: context if here().page() > 1 {
       set text(8pt, fill: grey)
       align(right)[
-        DM585 - Innovation Project Report #h(0.4em)|#h(0.4em) _IMap Management_
+        DM585 - Distributed Web Application Project #h(0.4em)|#h(0.4em) _Local
+        Marketplace_
       ]
     },
     footer: context if here().page() > 1 {
@@ -49,7 +63,7 @@
   // Chapters are numbered automatically ("2.1 ...").
   set heading(numbering: "1.1")
   show heading.where(level: 1): it => {
-    pagebreak(weak: true)
+    v(0.6em)
     set text(14pt, fill: navy, weight: "bold")
     block(
       below: 1em,
