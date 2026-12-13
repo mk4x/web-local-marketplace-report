@@ -60,10 +60,8 @@
   set par(justify: false, leading: 0.6em, spacing: 1em)
   set list(marker: [–], indent: 1.2em)
 
-  // Chapters are numbered automatically ("2.1 ...").
-  set heading(numbering: "1.1")
   show heading.where(level: 1): it => {
-    v(0.6em)
+    pagebreak(weak: true)
     set text(14pt, fill: navy, weight: "bold")
     block(
       below: 1em,
@@ -88,6 +86,15 @@
   show table.cell: set align(left)
   show table.cell.where(y: 0): set text(fill: white, weight: "bold")
   show figure: set block(breakable: true)
+
+  // Code in the text, like `/graphql`, gets a grey box.
+  show raw.where(block: false): set text(font: "Consolas", size: 10pt)
+  show raw.where(block: false): it => box(
+    fill: pale,
+    inset: (x: 3pt),
+    outset: (y: 3pt),
+    radius: 2pt,
+  )[#it]
 
   // Web links are underlined, so the table of contents stays plain.
   show link: it => if type(it.dest) == str {
