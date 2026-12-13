@@ -32,7 +32,7 @@ For ease of use, you can login with a username and password (and register with
 your mail), but also authenticate yourself using Google. This makes it easier to
 login and register since it's less manual typing you must do.
 
-As a seller, editing your own posts and taking them down is also possible should
-they be either sold or, say, using a bad picture.
+As a seller, editing your own posts and taking them down is also possible if its
+sold, have bad pictures, title etc.
 
 You can also edit your own profile and change your profile picture.

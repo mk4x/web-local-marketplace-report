@@ -17,11 +17,11 @@ versions, and editing it. The listing package creates, edits and searches the
 listings. This package also calculates distances between you and the listings
 themselves and handles the filtering on the listings. Furthermore, the category
 package holds the category tree that you filter by so these two packages touch
-each other to a higher degree. The chat package holds the conversations: so the
-messages, if they are read and sorts to show the newest messages. Then there is
-the image package that saves and serves the pictures you upload for listings and
-the profile. There is at last the db package that connects to the database and
-runs the Flyway migrations to make the tables.
+each other to a higher degree. The chat package holds the conversations and
+their messages, keeps track of if they are read and sorts them so the newest are
+shown first. Then there is the image package that saves and serves the pictures
+you upload for listings and the profile. There is at last the db package that
+connects to the database and runs the Flyway migrations to make the tables.
 
 The main package the frontend will speak to is the graphql package. It will call
 the other previous packages and only send back what is asked for by the
@@ -44,8 +44,8 @@ web sockets listen on. The seller has the `messageAdded` subscription open so
 the message will show up instantly in their chat with no reload of the page. New
 listings also work the same way but with their own bus and subscription.
 
-So in the end, everything runs as one process with one database. This makes it
-simple to build, run and debug, since one package can just call another
-directly. The bad thing is that every change means rebuilding and restarting the
-whole backend. Also we cannot scale one part, like the chat, on its own. This is
-why we split the application into services in Task 2.
+Everything runs as one process with one database. This makes it simple to build,
+run and debug, since one package can just call another directly. The bad thing
+is that every change means rebuilding and restarting the whole backend. Also we
+cannot scale one part, like the chat, on its own. This is why we split the
+application into services in Task 2.
