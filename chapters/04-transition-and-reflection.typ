@@ -91,7 +91,10 @@ When `DEMO_DATA` is enabled, db-init also seeds the database with 30 users and
 items per category, so a populated marketplace is available after a single
 start, without any manual input. The pictures are downloaded from Unsplash
 @unsplash by db-init and saved in the shared images volume, from where the
-images service serves them.
+images service serves them. All demo users share the same password hash in the
+database, since the password is only hashed once while seeding. This only
+applies to the demo data, as real users get a random salt, so two users with the
+same password still have different hashes.
 
 The split allows more scaling. Unlike the monolith, where horizontal scaling
 means running more copies of the whole application, we can now scale single
