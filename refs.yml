@@ -11,3 +11,17 @@ dba:
   url:
     value: https://www.dba.dk
     date: 2026-12-16
+
+grpc:
+  type: web
+  title: gRPC
+  url:
+    value: https://grpc.io/docs/what-is-grpc/introduction/
+    date: 2026-12-16
+
+capnproto:
+  type: web
+  title: Cap'n Proto
+  url:
+    value: https://capnproto.org/
+    date: 2026-12-16
