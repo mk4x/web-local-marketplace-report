@@ -24,6 +24,6 @@
     ([Project title], [Local Marketplace]),
     ([Student names], [Marcus Olsen, Mark Johansen, Mikkel Thestrup]),
     ([Group name], [Gruppe 7]),
-    ([Submission date], [#emph[\[17. December 2026\]]]),
+    ([Submission date], [17 December 2026]),
   )
 ]

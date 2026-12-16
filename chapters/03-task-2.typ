@@ -21,7 +21,7 @@ The backend is split into 5 services, and the *gateway*. Like the monolith, the
 *gateway* runs Ktor to handle the REST routing for authentication, as well as
 the `/graphql` endpoint and WebSocket connection. However, instead of calling
 the code directly in the same app like the monolith did, the gateway talks to
-the separate services over gRPC (see @fig-micro-services)
+the separate services over gRPC (see @fig-micro-services).
 
 #figure(
   block(width: 100%, breakable: false, micro-services()),
@@ -38,7 +38,7 @@ over WebSockets without the need for reloading a page:
 
 #figure(
   block(width: 100%, breakable: false, micro-send-message()),
-  caption: [Message persistence and subscriptioon delivery],
+  caption: [Message persistence and subscription delivery],
 ) <fig-micro-message>
 
 Dividing into services opens up for building, restarting, and scaling services
