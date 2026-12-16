@@ -16,4 +16,5 @@
 #include "chapters/02-task-1.typ"
 #include "chapters/03-task-2.typ"
 #include "chapters/04-transition-and-reflection.typ"
+#bibliography("refs.yml")
 #include "chapters/05-appendix.typ"
