@@ -1,0 +1,13 @@
+vinted:
+  type: web
+  title: Vinted
+  url:
+    value: https://www.vinted.dk
+    date: 2026-12-16
+
+dba:
+  type: web
+  title: DBA
+  url:
+    value: https://www.dba.dk
+    date: 2026-12-16

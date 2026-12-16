@@ -1,0 +1,221 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="monolith">
+    <mxGraphModel dx="2977" dy="1741" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="m1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=default;" value="" vertex="1">
+          <mxGeometry height="300" width="820" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;align=left;" value="Frontend (React)" vertex="1">
+          <mxGeometry height="30" width="400" x="10" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="m3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;" value="App.tsx&lt;br&gt;(router)" vertex="1">
+          <mxGeometry height="70" width="130" x="20" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="m4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;" value="pages&lt;br&gt;(one per screen)" vertex="1">
+          <mxGeometry height="70" width="220" x="240" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="m5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;" value="api/ folder: auth.ts, users.ts,&lt;br&gt;listings.ts, chat.ts, graphql.ts&lt;br&gt;(App and Header use it too)" vertex="1">
+          <mxGeometry height="100" width="285" x="520" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="m6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;" value="components&lt;br&gt;(Header, ListingCard...)" vertex="1">
+          <mxGeometry height="70" width="220" x="240" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="m7" edge="1" parent="1" source="m3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="m4" value="routes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m8" edge="1" parent="1" source="m4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="m5" value="calls">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m9" edge="1" parent="1" source="m4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="m6" value="use">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;" value="Google&lt;br&gt;Maps" vertex="1">
+          <mxGeometry height="70" width="100" x="880" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="m11" edge="1" parent="1" source="m6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=10;" target="m10" value="map picker">
+          <mxGeometry relative="1" x="0.381" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;" value="&lt;b&gt;Nginx&lt;/b&gt; (frontend container)&lt;br&gt;proxies /api, /auth, /graphql, /images" vertex="1">
+          <mxGeometry height="70" width="400" x="380" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="m13" edge="1" parent="1" source="m5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=0.523;exitY=1;exitDx=0;exitDy=0;entryX=0.725;entryY=0;entryDx=0;entryDy=0;" target="m12" value="REST, GraphQL, WebSocket">
+          <mxGeometry relative="1" x="0.7221" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m14" edge="1" parent="1" source="m6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=0.27;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="m12" value="Google sign-in link and&lt;br&gt;pictures skip api/">
+          <mxGeometry relative="1" x="-0.2218" y="-9" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="300" y="395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=default;" value="" vertex="1">
+          <mxGeometry height="450" width="820" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="m16" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;align=left;" value="Backend (Ktor)" vertex="1">
+          <mxGeometry height="30" width="400" x="10" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="m17" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;" value="REST routes (Application.kt)&lt;br&gt;login, register, logout,&lt;br&gt;Google sign-in" vertex="1">
+          <mxGeometry height="85" width="250" x="20" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="m18" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;" value="&lt;b&gt;graphql package&lt;/b&gt;&lt;br&gt;Graphql.kt (/graphql) and&lt;br&gt;GraphqlSocket.kt (WebSocket),&lt;br&gt;live updates through the buses" vertex="1">
+          <mxGeometry height="105" width="320" x="300" y="515" as="geometry" />
+        </mxCell>
+        <mxCell id="m19" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;" value="image package&lt;br&gt;(/images)" vertex="1">
+          <mxGeometry height="75" width="155" x="650" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="m20" edge="1" parent="1" source="m12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="m17" value="">
+          <mxGeometry relative="1" x="0.1398" as="geometry">
+            <Array as="points">
+              <mxPoint x="580" y="448" />
+              <mxPoint x="210" y="448" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m21" edge="1" parent="1" source="m12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="m18" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="580" y="448" />
+              <mxPoint x="460" y="448" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m22" edge="1" parent="1" source="m12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="m19" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="580" y="448" />
+              <mxPoint x="727" y="448" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m23" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;" value="&lt;b&gt;auth&lt;/b&gt;&lt;br&gt;login, sessions" vertex="1">
+          <mxGeometry height="90" width="150" x="10" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="m24" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;" value="&lt;b&gt;user&lt;/b&gt;&lt;br&gt;profiles" vertex="1">
+          <mxGeometry height="90" width="150" x="172" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="m25" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;" value="&lt;b&gt;listing + category&lt;/b&gt;&lt;br&gt;listings, search,&lt;br&gt;category tree" vertex="1">
+          <mxGeometry height="90" width="150" x="334" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="m26" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;" value="&lt;b&gt;chat&lt;/b&gt;&lt;br&gt;conversations,&lt;br&gt;messages, reviews" vertex="1">
+          <mxGeometry height="90" width="150" x="496" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="m27" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;" value="&lt;b&gt;recommendation&lt;/b&gt;&lt;br&gt;ranks listings&lt;br&gt;for user" vertex="1">
+          <mxGeometry height="90" width="150" x="658" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="m28" edge="1" parent="1" source="m17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=0.26;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="m23" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m29" edge="1" parent="1" source="m17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=0.79;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" target="m24" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m30" edge="1" parent="1" source="m18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.78;entryY=0;entryDx=0;entryDy=0;" target="m24" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="655" />
+              <mxPoint x="289" y="655" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m31" edge="1" parent="1" source="m18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="m25" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="655" />
+              <mxPoint x="409" y="655" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m32" edge="1" parent="1" source="m18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="m26" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="655" />
+              <mxPoint x="571" y="655" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m33" edge="1" parent="1" source="m18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="m27" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="655" />
+              <mxPoint x="733" y="655" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m34" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;" value="&lt;b&gt;db&lt;/b&gt; (Db.kt)&lt;br&gt;connection, Flyway&lt;br&gt;migrations at startup" vertex="1">
+          <mxGeometry height="85" width="220" x="40" y="815" as="geometry" />
+        </mxCell>
+        <mxCell id="m35" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;" value="&lt;b&gt;demo&lt;/b&gt; (DemoData.kt)&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="75" width="240" x="560" y="815" as="geometry" />
+        </mxCell>
+        <mxCell id="m36" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=default;" value="" vertex="1">
+          <mxGeometry height="180" width="820" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="m37" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;align=left;" value="Storage" vertex="1">
+          <mxGeometry height="30" width="400" x="10" y="965" as="geometry" />
+        </mxCell>
+        <mxCell id="m38" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;" value="&lt;b&gt;PostgreSQL + PostGIS&lt;/b&gt;&lt;br&gt;users, user_versions, user_credentials, oauth_identities,&lt;br&gt;account_sessions, categories, listings, listing_versions,&lt;br&gt;listings_current, conversations, messages,&lt;br&gt;conversation_reviews, listing_interactions" vertex="1">
+          <mxGeometry height="120" width="560" x="10" y="1005" as="geometry" />
+        </mxCell>
+        <mxCell id="m39" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=15;" value="images volume" vertex="1">
+          <mxGeometry height="80" width="165" x="640" y="1025" as="geometry" />
+        </mxCell>
+        <mxCell id="m40" edge="1" parent="1" source="m23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.71;entryY=0;entryDx=0;entryDy=0;" target="m38" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="85" y="795" />
+              <mxPoint x="409" y="795" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m44" edge="1" parent="1" source="m27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.711;entryY=-0.003;entryDx=0;entryDy=0;entryPerimeter=0;" target="m38" value="">
+          <mxGeometry relative="1" x="0.001" as="geometry">
+            <Array as="points">
+              <mxPoint x="733" y="795" />
+              <mxPoint x="408.2" y="795" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m45" edge="1" parent="1" source="m34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="m38" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m46" edge="1" parent="1" source="m35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.91;entryY=0;entryDx=0;entryDy=0;" target="m38" value="seeds data">
+          <mxGeometry relative="1" x="0.3261" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="520" y="852" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m47" edge="1" parent="1" source="m35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="m39" value="saves pictures">
+          <mxGeometry relative="1" x="0.0423" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="722.5" y="890" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m48" edge="1" parent="1" source="m19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=10;" target="m39" value="files">
+          <mxGeometry relative="1" x="0.7533" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="840" y="567" />
+              <mxPoint x="840" y="1065" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m49" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;" value="Unsplash&lt;br&gt;(demo&lt;br&gt;pictures)" vertex="1">
+          <mxGeometry height="90" width="100" x="880" y="807.5" as="geometry" />
+        </mxCell>
+        <mxCell id="m50" edge="1" parent="1" source="m35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=10;" target="m49" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
