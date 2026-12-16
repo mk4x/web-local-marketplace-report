@@ -86,6 +86,16 @@ monolith, since every service has to be rebuilt when the schema changes.
 Each service has its own container and Dockerfile, and can be started and
 stopped on its own, given that the database and db-init are up.
 
+When `DEMO_DATA` is enabled, db-init also seeds the database with 30 users and
+1200 listings in Odense. The listings are generated from a small set of example
+items per category, so a populated marketplace is available after a single
+start, without any manual input. The pictures are downloaded from Unsplash
+@unsplash by db-init and saved in the shared images volume, from where the
+images service serves them. All demo users share the same password hash in the
+database, since the password is only hashed once while seeding. This only
+applies to the demo data, as real users get a random salt, so two users with the
+same password still have different hashes.
+
 The split allows more scaling. Unlike the monolith, where horizontal scaling
 means running more copies of the whole application, we can now scale single
 services like catalog and recommendations on their own. But we do have some
