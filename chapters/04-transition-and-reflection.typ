@@ -89,9 +89,9 @@ stopped on its own, given that the database and db-init are up.
 When `DEMO_DATA` is enabled, db-init also seeds the database with 30 users and
 1200 listings in Odense. The listings are generated from a small set of example
 items per category, so a populated marketplace is available after a single
-start, without any manual input. The pictures are downloaded from Unsplash by
-db-init and saved in the shared images volume, from where the images service
-serves them.
+start, without any manual input. The pictures are downloaded from Unsplash
+@unsplash by db-init and saved in the shared images volume, from where the
+images service serves them.
 
 The split allows more scaling. Unlike the monolith, where horizontal scaling
 means running more copies of the whole application, we can now scale single

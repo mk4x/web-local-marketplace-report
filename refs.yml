@@ -25,3 +25,10 @@ capnproto:
   url:
     value: https://capnproto.org/
     date: 2026-12-16
+
+unsplash:
+  type: web
+  title: Unsplash
+  url:
+    value: https://unsplash.com/
+    date: 2026-12-16
