@@ -4,24 +4,12 @@
 )
 
 = Task 2
-
-#note[
-  max 4 pages. high level overview of the microservices architecture:
-  - responsibilities and boundaries of the services
-  - how the services communicate and the flows between them
-  - data management, which service owns what data
-  - how the services are deployed
-
-  then how it affects scalability, maintainability, deployment flexibility or
-  other relevant stuff. both benefits and costs. diagrams where possible, fx
-  services and communication flows
-]
-
 Instead of running everything in one backend process, the application gets split
 into services that still run together with the React frontend and PostgreSQL on
-Docker Compose (see @fig-micro-runtime). Each service has its own `main()` and `Dockerfile`, so it can
-build and run as an independent process, while the `storage` module holds the
-shared models, generated jOOQ classes, and database types across the backend.
+Docker Compose (see @fig-micro-runtime). Each service has its own `main()` and
+`Dockerfile`, so it can build and run as an independent process, while the
+`storage` module holds the shared models, generated jOOQ classes, and database
+types across the backend.
 
 #figure(
   block(width: 100%, breakable: false, micro-runtime()),
@@ -56,7 +44,7 @@ and saved images.
 
 *Database-init* runs the Flyway migrations on startup, and optionally seeds demo
 data.
-*/ 
+*/
 #figure(
   block(width: 100%, breakable: false, micro-services()),
   caption: [Domain services and shared storage],
@@ -65,11 +53,11 @@ data.
 // NOTE: should I remove some of this description text in lieu of showing diagram?
 The React frontend still communicates with the backend through Nginx and uses
 the `/graphql` endpoint for most requests. As an example, sending a message
-follows a similar format to task 1, with an added gRPC layer (see @fig-micro-message). The frontend sends
-a GraphQL mutation to `/graphql`, the *gateway* calls the *Messaging* gRPC
-service to store the message in PostgreSQL, and then the gateway sends it to the
-`MessageBus`, so subscriptions receive it over WebSockets without the need for
-reloading a page:
+follows a similar format to task 1, with an added gRPC layer (see
+@fig-micro-message). The frontend sends a GraphQL mutation to `/graphql`, the
+*gateway* calls the *Messaging* gRPC service to store the message in PostgreSQL,
+and then the gateway sends it to the `MessageBus`, so subscriptions receive it
+over WebSockets without the need for reloading a page:
 
 #figure(
   block(width: 100%, breakable: false, micro-send-message()),
