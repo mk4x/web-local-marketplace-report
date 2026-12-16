@@ -1,4 +1,5 @@
 #import "/style.typ": note
+#import "/architecture/monolith.typ": monolith-runtime
 
 = Task 1
 
@@ -6,8 +7,8 @@ The whole application as a monolith is based on a Kotlin backend, a React
 frontend and PostgreSQL, and runs on Docker Compose.
 
 #figure(
-  image("/figures/monolith.png", width: 100%),
-  caption: [The monolith with its frontend, backend and database.],
+  monolith-runtime(),
+  caption: [Docker Compose runtime],
 ) <monolith>
 
 The backend is split into multiple Kotlin packages based on what they do. There
