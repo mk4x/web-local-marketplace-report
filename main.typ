@@ -17,3 +17,29 @@
 #include "chapters/03-task-2.typ"
 #include "chapters/04-transition-and-reflection.typ"
 #bibliography("refs.yml")
+
+= Appendix
+
+#figure(
+  rotate(90deg, reflow: true, image(
+    "pings/monoarch.webp",
+    width: 22cm,
+    height: 16.6cm,
+    fit: "contain",
+    alt: "Monolith architecture diagram",
+  )),
+  caption: [Monolith architecture],
+)
+
+#pagebreak()
+
+#figure(
+  rotate(90deg, reflow: true, image(
+    "pings/microarch.webp",
+    width: 22cm,
+    height: 16.6cm,
+    fit: "contain",
+    alt: "Microservice architecture diagram",
+  )),
+  caption: [Microservice architecture],
+)
