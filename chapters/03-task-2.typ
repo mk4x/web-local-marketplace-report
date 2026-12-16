@@ -23,34 +23,11 @@ the `/graphql` endpoint and WebSocket connection. However, instead of calling
 the code directly in the same app like the monolith did, the gateway talks to
 the separate services over gRPC (see @fig-micro-services)
 
-// NOTE: This feels better to tell via the diagram. Safe to remove?
-
-/* *Accounts* runs as a gRPC service at port `50051`, and handles registration,
-password hashing, login, session tokens, Google identity upserts, and user
-profiles.
-
-*Catalog* runs as a gRPC service at port `50052`, and handles the categories and
-listings, including listing creation, editing, revision history, filtering, and
-distance calculation.
-
-*Messaging* runs as a gRPC service at port `50053`, and handles conversations,
-read state, and transaction reviews.
-
-*Recommendations* runs as a gRPC service at port `50054`, and handles recording
-interactions and returning recommended listings.
-
-*Images* runs as its own Ktor HTTP service at port `8081`, and handles uploaded
-and saved images.
-
-*Database-init* runs the Flyway migrations on startup, and optionally seeds demo
-data.
-*/
 #figure(
   block(width: 100%, breakable: false, micro-services()),
   caption: [Domain services and shared storage],
 ) <fig-micro-services>
 
-// NOTE: should I remove some of this description text in lieu of showing diagram?
 The React frontend still communicates with the backend through Nginx and uses
 the `/graphql` endpoint for most requests. As an example, sending a message
 follows a similar format to task 1, with an added gRPC layer (see
