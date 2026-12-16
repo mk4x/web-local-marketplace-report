@@ -48,8 +48,8 @@ The frontend has a similar split. Each file in `pages` is one screen of the app.
 They use components to render repeated items, such as the header or listing
 cards. These pages will not call the backend themselves, but use functions from
 the `/api` folder that do it for them (to the `/graphql` or REST). The only
-exceptions are the Google sign-in link and the pictures, which go straight to
-the backend.
+exceptions are the Google sign-in link and the pictures, which skip the `/api`
+folder and go straight to Nginx.
 
 An example of flow could be if you were to send a message to a seller that you
 want to buy their listing: First, you press enter on the form and the message is
